@@ -1000,7 +1000,7 @@
           <div class="section-head">
             <h2 class="section-title">Changelog & release notes</h2>
             <p class="section-desc">
-              Updates are loaded automatically from <code>version.json</code> so you only need to update one file for new releases.
+              Updates are loaded automatically from GitHub Releases (with <code>version.json</code> as fallback).
             </p>
           </div>
 
@@ -1111,6 +1111,131 @@
           });
         }
 
+        function updateChecksumCommands(filename) {
+          if (typeof filename !== "string" || !/^[A-Za-z0-9._-]+\.apk$/i.test(filename.trim())) {
+            return;
+          }
+          var safeName = filename.trim();
+          var codes = document.querySelectorAll(".checksum-help code");
+          if (codes.length >= 3) {
+            codes[0].textContent = "sha256sum " + safeName;
+            codes[1].textContent = "shasum -a 256 " + safeName;
+            codes[2].textContent = "Get-FileHash " + safeName + " -Algorithm SHA256";
+          }
+        }
+
+        function normalizeVersion(tagName) {
+          if (typeof tagName !== "string") return "";
+          var trimmed = tagName.trim();
+          if (!trimmed) return "";
+          return trimmed.replace(/^[vV](?=\d)/, "");
+        }
+
+        function formatFileSizeMB(bytes) {
+          if (typeof bytes !== "number" || !isFinite(bytes) || bytes <= 0) return "";
+          return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+        }
+
+        function formatReleaseDate(isoString) {
+          if (typeof isoString !== "string" || !isoString.trim()) return "";
+          var trimmed = isoString.trim();
+          var directMatch = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+          if (directMatch) return directMatch[1];
+          var parsed = new Date(trimmed);
+          if (isNaN(parsed.getTime())) return "";
+          return parsed.toISOString().slice(0, 10);
+        }
+
+        function extractSha256(digest) {
+          if (typeof digest !== "string" || !digest.trim()) return "";
+          var cleaned = digest.trim().replace(/^sha256:\s*/i, "").toLowerCase();
+          if (!/^[a-f0-9]{64}$/.test(cleaned)) return "";
+          return cleaned;
+        }
+
+        function cleanMarkdownLine(line) {
+          return line
+            .replace(/^#{1,6}\s+/, "")
+            .replace(/^[-*+]\s+/, "")
+            .replace(/^\d+\.\s+/, "")
+            .replace(/\*\*(.*?)\*\*/g, "$1")
+            .replace(/__(.*?)__/g, "$1")
+            .replace(/`([^`]+)`/g, "$1")
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+            .trim();
+        }
+
+        function parseReleaseNotes(body) {
+          if (typeof body !== "string" || !body.trim()) {
+            return { summary: "", changes: [] };
+          }
+          var rawLines = body.split(/\r?\n/);
+          var changes = [];
+          for (var i = 0; i < rawLines.length; i++) {
+            var raw = rawLines[i].trim();
+            if (/^#{1,6}\s+(release\s*notes|what'?s\s*changed|changelog)\s*:?\s*$/i.test(raw)) {
+              continue;
+            }
+            var line = cleanMarkdownLine(raw);
+            if (!line || /^[-_*]{3,}$/.test(line)) continue;
+            changes.push(line);
+            if (changes.length >= 12) break;
+          }
+          var summary = changes.length > 0 ? changes[0] : "";
+          if (summary.length > 220) {
+            summary = summary.slice(0, 217).trim() + "…";
+          }
+          return { summary: summary, changes: changes };
+        }
+
+        function findFirstApkAsset(assets) {
+          if (!Array.isArray(assets)) return null;
+          for (var i = 0; i < assets.length; i++) {
+            var asset = assets[i];
+            if (!asset || typeof asset !== "object") continue;
+            var name = typeof asset.name === "string" ? asset.name.trim() : "";
+            var url = typeof asset.browser_download_url === "string" ? asset.browser_download_url.trim() : "";
+            if (/\.apk$/i.test(name) && isSafeDownloadUrl(url)) {
+              return asset;
+            }
+          }
+          return null;
+        }
+
+        function buildManifestFromGitHub(release) {
+          if (!release || typeof release !== "object") return null;
+          var apkAsset = findFirstApkAsset(release.assets);
+          if (!apkAsset) return null;
+
+          var version = normalizeVersion(release.tag_name);
+          var updatedAt = formatReleaseDate(release.published_at);
+          var fileSize = formatFileSizeMB(apkAsset.size);
+          var sha256 = extractSha256(apkAsset.digest);
+          var notes = parseReleaseNotes(release.body);
+
+          var manifest = {
+            apkUrl: apkAsset.browser_download_url.trim(),
+            apkFilename: typeof apkAsset.name === "string" ? apkAsset.name.trim() : "",
+            version: version,
+            updatedAt: updatedAt,
+            fileSize: fileSize,
+            sha256: sha256,
+            releaseNotes: notes.summary
+          };
+
+          if (notes.changes.length > 0) {
+            manifest.changelog = [
+              {
+                version: version || "Latest",
+                date: updatedAt,
+                changes: notes.changes
+              }
+            ];
+          }
+
+          return manifest;
+        }
+
         function renderChangelog(entries) {
           var container = document.getElementById("changelog-list");
           if (!container || !Array.isArray(entries) || entries.length === 0) return;
@@ -1175,6 +1300,8 @@
 
         function applyManifest(data) {
           if (!data || typeof data !== "object") return;
+          var currentVersionEl = document.getElementById("meta-version");
+          var previousVersion = currentVersionEl ? (currentVersionEl.textContent || "").trim() : "";
 
           if (data.appName) {
             setText("nav-brand", data.appName);
@@ -1216,9 +1343,16 @@
             updateDownloadLinks(data.apkUrl);
           }
 
+          if (data.apkFilename) {
+            updateChecksumCommands(data.apkFilename);
+          }
+
           if (data.sha256) {
             setText("sha256-value", data.sha256);
             setText("spec-sha-preview", formatShaPreview(data.sha256));
+          } else if (data.version && previousVersion && data.version !== previousVersion) {
+            setText("sha256-value", "Not provided in this GitHub release");
+            setText("spec-sha-preview", "Unavailable");
           }
 
           if (Array.isArray(data.changelog)) {
@@ -1299,9 +1433,26 @@
           });
         }
 
-        // Load latest manifest dynamically from ./version.json (safe silent fallback)
-        if (window.fetch) {
-          window
+        // Fetch latest release from GitHub Releases API, falling back to ./version.json
+        var GITHUB_LATEST_RELEASE_API =
+          "https://api.github.com/repos/sachineditswork-lgtm/Bseb-class-10-/releases/latest";
+
+        function fetchWithTimeout(url, options, timeoutMs) {
+          if (typeof AbortController === "undefined") {
+            return window.fetch(url, options);
+          }
+          var controller = new AbortController();
+          var timer = window.setTimeout(function () {
+            controller.abort();
+          }, timeoutMs);
+          var opts = Object.assign({}, options, { signal: controller.signal });
+          return window.fetch(url, opts).finally(function () {
+            window.clearTimeout(timer);
+          });
+        }
+
+        function loadVersionJsonFallback() {
+          return window
             .fetch("./version.json", { cache: "no-store" })
             .then(function (response) {
               if (!response.ok) return null;
@@ -1312,6 +1463,35 @@
             })
             .catch(function () {
               // Keeps built-in fallback values when opened locally via file:// or offline
+            });
+        }
+
+        if (window.fetch) {
+          fetchWithTimeout(
+            GITHUB_LATEST_RELEASE_API,
+            {
+              cache: "no-store",
+              headers: {
+                Accept: "application/vnd.github+json"
+              }
+            },
+            8000
+          )
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error("GitHub API status " + response.status);
+              }
+              return response.json();
+            })
+            .then(function (release) {
+              var manifest = buildManifestFromGitHub(release);
+              if (!manifest) {
+                throw new Error("No APK asset found in latest release");
+              }
+              applyManifest(manifest);
+            })
+            .catch(function () {
+              loadVersionJsonFallback();
             });
         }
       })();
