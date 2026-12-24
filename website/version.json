@@ -3,10 +3,10 @@
   "packageName": "com.bsebclass10.app",
   "version": "1.0.0",
   "minAndroid": "Android 7.0+ (API 24)",
-  "fileSize": "Update after APK upload",
+  "fileSize": "34.1 MB",
   "updatedAt": "2026-12-24",
-  "apkUrl": "https://github.com/sachineditswork-lgtm/bseb10-download/releases/latest",
-  "sha256": "REPLACE_WITH_SHA256_CHECKSUM",
+  "apkUrl": "https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/download/v1.0.0/bseb10-debug-build-7.apk",
+  "sha256": "90100fdb62b7810e260a7a79c831ced77482f607de59cf5a6dd180f52574c615",
   "releaseNotes": "BSEB CLASS 10 v1.0.0 — All-subject objective quiz with voice narration, live friends chat & competition rooms, watermarked PDF export with answers, daily study reminders, help video guides, and in-app update alerts.",
   "changelog": [
     {

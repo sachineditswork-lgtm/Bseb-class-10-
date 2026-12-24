@@ -14,17 +14,19 @@ import {
 } from './utils/manifest';
 import { PrivacyView } from './components/PrivacyView';
 
-const RELEASES_URL = 'https://github.com/sachineditswork-lgtm/bseb10-download/releases/latest';
+const RELEASES_URL = 'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest';
+const DIRECT_APK_URL =
+  'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/download/v1.0.0/bseb10-debug-build-7.apk';
 
 const DEFAULT_MANIFEST: ReleaseManifest = {
   appName: 'BSEB CLASS 10',
   packageName: 'com.bsebclass10.app',
   version: '1.0.0',
   minAndroid: 'Android 7.0+ (API 24)',
-  fileSize: 'Update after APK upload',
+  fileSize: '34.1 MB',
   updatedAt: '2026-12-24',
-  apkUrl: RELEASES_URL,
-  sha256: 'REPLACE_WITH_SHA256_CHECKSUM',
+  apkUrl: DIRECT_APK_URL,
+  sha256: '90100fdb62b7810e260a7a79c831ced77482f607de59cf5a6dd180f52574c615',
   releaseNotes:
     'BSEB CLASS 10 v1.0.0 — All-subject objective quiz with voice narration, live friends chat & competition rooms, watermarked PDF export with answers, daily study reminders, help video guides, and in-app update alerts.',
   changelog: [
@@ -209,6 +211,7 @@ export default function App() {
 
           <a
             href={manifest.apkUrl}
+            download
             rel="noopener noreferrer"
             className="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-[10px] bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0a1d30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
           >
@@ -251,6 +254,7 @@ export default function App() {
               <div className="flex w-full flex-col items-center justify-center gap-3">
                 <a
                   href={manifest.apkUrl}
+                  download
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[60px] w-full max-w-[340px] shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-[14px] bg-[#0f2942] px-10 py-4 text-[1.125rem] font-bold text-white shadow-[0_10px_24px_-10px_rgba(15,41,66,0.45)] transition-colors hover:bg-[#0a1d30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
                 >
@@ -287,7 +291,15 @@ export default function App() {
               </div>
 
               <p className="mt-2.5 text-[0.825rem] text-slate-500">
-                Not distributed on Google Play Store. Download only from the official GitHub Releases page and verify the SHA-256 checksum below.
+                Not distributed on Google Play Store. Download only from the official{' '}
+                <a
+                  href={RELEASES_URL}
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-slate-700"
+                >
+                  GitHub Releases
+                </a>{' '}
+                page and verify the SHA-256 checksum below.
               </p>
             </div>
 
@@ -450,11 +462,11 @@ export default function App() {
               <p className="mt-3.5 text-sm text-slate-500">
                 On Linux or macOS run{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
-                  sha256sum your-app.apk
+                  sha256sum bseb10-debug-build-7.apk
                 </code>
                 . On Windows PowerShell run{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
-                  Get-FileHash your-app.apk -Algorithm SHA256
+                  Get-FileHash bseb10-debug-build-7.apk -Algorithm SHA256
                 </code>
                 .
               </p>

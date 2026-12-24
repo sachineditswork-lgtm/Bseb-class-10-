@@ -101,7 +101,7 @@ export function PrivacyView({ appName, packageName, onBack }: PrivacyViewProps) 
                 <p className="text-[0.95rem] leading-relaxed text-slate-600">
                   Hum aapka personal data kisi advertiser ko sell ya share nahi karte. Network communication HTTPS/TLS aur Firebase security rules ke zariye protect ki jati hai. Official APK download karne ke liye sirf hamare{' '}
                   <a
-                    href="https://github.com/sachineditswork-lgtm/bseb10-download/releases/latest"
+                    href="https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest"
                     rel="noopener noreferrer"
                     className="font-medium text-[#0f2942] underline underline-offset-4 hover:text-[#0a1d30]"
                   >
