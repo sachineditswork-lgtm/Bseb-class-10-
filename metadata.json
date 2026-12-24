@@ -1,0 +1,6 @@
+{
+  "name": "APK Download Site",
+  "description": "Static direct APK download website template with SEO metadata, Privacy Policy, SHA-256 checksum verification, and dynamic version.json loading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

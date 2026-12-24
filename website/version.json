@@ -1,0 +1,21 @@
+{
+  "appName": "YOUR_APP_NAME",
+  "packageName": "com.example.yourapp",
+  "version": "vX.Y.Z",
+  "minAndroid": "X.X+",
+  "fileSize": "XX MB",
+  "updatedAt": "YYYY-MM-DD",
+  "apkUrl": "https://YOUR_DOMAIN.com/downloads/your-app-latest.apk",
+  "sha256": "REPLACE_WITH_SHA256_CHECKSUM",
+  "releaseNotes": "Replace with a brief summary of your latest release.",
+  "changelog": [
+    {
+      "version": "vX.Y.Z",
+      "date": "YYYY-MM-DD",
+      "changes": [
+        "Replace this line with your first real change from this release.",
+        "Add bug fixes, permission changes, or improvements included in this APK."
+      ]
+    }
+  ]
+}

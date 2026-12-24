@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOUR_APP_NAME — Official Direct APK Download for Android</title>
+    <meta
+      name="description"
+      content="Download the official YOUR_APP_NAME Android APK directly. Verify the SHA-256 checksum, review release notes, and follow simple installation steps."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0D7A5F" />
+    <link rel="canonical" href="https://YOUR_DOMAIN.com/" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="YOUR_APP_NAME" />
+    <meta property="og:title" content="YOUR_APP_NAME — Official Android APK Download" />
+    <meta
+      property="og:description"
+      content="Get the latest official release of YOUR_APP_NAME for Android directly, complete with release notes, version info, and SHA-256 verification."
+    />
+    <meta property="og:url" content="https://YOUR_DOMAIN.com/" />
+    <meta property="og:image" content="https://YOUR_DOMAIN.com/assets/logo.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="YOUR_APP_NAME — Official Android APK Download" />
+    <meta
+      name="twitter:description"
+      content="Download the official YOUR_APP_NAME Android APK directly with SHA-256 checksum verification."
+    />
+    <meta name="twitter:image" content="https://YOUR_DOMAIN.com/assets/logo.png" />
+
+    <!-- Favicon with inline SVG fallback (replace ./assets/logo.png with your real app icon) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D7A5F'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M19 46h26' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="./assets/logo.png" />
+
+    <!-- Typography (graceful system fallback if offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data for Search Engines -->
+    <script type="application/ld+json" id="schema-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "YOUR_APP_NAME",
+        "operatingSystem": "Android",
+        "applicationCategory": "Application",
+        "softwareVersion": "vX.Y.Z",
+        "fileSize": "XX MB",
+        "dateModified": "YYYY-MM-DD",
+        "downloadUrl": "https://YOUR_DOMAIN.com/downloads/your-app-latest.apk",
+        "description": "Official direct Android APK download for YOUR_APP_NAME.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --ink: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --accent: #0d7a5f;
+        --accent-hover: #095e49;
+        --accent-soft: #ecfdf5;
+        --accent-ink: #065f46;
+        --radius: 14px;
+        --radius-sm: 10px;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --max-w: 1080px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--ink);
+        color: #ffffff;
+        padding: 10px 16px;
+        z-index: 100;
+        font-weight: 600;
+      }
+
+      .skip-link:focus {
+        left: 16px;
+        top: 16px;
+        border-radius: 8px;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      .site-header {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+
+      .header-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 28px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 1.5px solid transparent;
+        transition: color 0.16s ease, border-color 0.16s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+        min-height: 44px;
+        padding: 10px 20px;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-muted);
+      }
+
+      .btn-sm {
+        font-size: 0.85rem;
+        min-height: 40px;
+        padding: 8px 16px;
+      }
+
+      .btn-lg {
+        font-size: 1rem;
+        min-height: 50px;
+        padding: 13px 26px;
+      }
+
+      .btn[aria-disabled="true"] {
+        opacity: 0.72;
+        cursor: not-allowed;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 44px 0 56px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: stretch;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .kicker {
+        margin: 0 0 14px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--accent-ink);
+      }
+
+      .hero-title {
+        margin: 0 0 16px;
+        font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .hero-tagline {
+        margin: 0 0 22px;
+        font-size: 1.075rem;
+        color: var(--ink-secondary);
+        max-width: 56ch;
+        line-height: 1.65;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin: 0 0 28px;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .meta-line strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .meta-sep {
+        color: var(--border-strong);
+        user-select: none;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .download-note {
+        margin: 14px 0 0;
+        font-size: 0.825rem;
+        color: var(--ink-muted);
+      }
+
+      /* Release Summary Card */
+      .release-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .release-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .app-icon-wrap {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+      }
+
+      .app-icon-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .app-icon-fallback {
+        width: 30px;
+        height: 30px;
+      }
+
+      .release-name {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .release-package {
+        margin: 2px 0 0;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        word-break: break-all;
+      }
+
+      .spec-list {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .spec-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+
+      .spec-row dt {
+        color: var(--ink-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .spec-row dd {
+        margin: 0;
+        font-weight: 600;
+        color: var(--ink);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .spec-mono {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 500;
+      }
+
+      .release-summary-note {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+        line-height: 1.55;
+      }
+
+      /* Sections */
+      .section {
+        padding: 56px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-surface {
+        background: var(--surface);
+      }
+
+      .section-head {
+        margin-bottom: 32px;
+        max-width: 64ch;
+      }
+
+      .section-title {
+        margin: 0 0 10px;
+        font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .section-desc {
+        margin: 0;
+        color: var(--ink-secondary);
+        font-size: 0.975rem;
+      }
+
+      /* Features Grid */
+      .features-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .feature-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+
+      .feature-index {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        margin: 0 0 8px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .feature-title {
+        margin: 0 0 6px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .feature-body {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--ink-secondary);
+        line-height: 1.6;
+      }
+
+      /* Two-column layout for Install + Checksum */
+      .install-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .install-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .step-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .step-title {
+        margin: 0 0 4px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .step-body {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Checksum Box */
+      .checksum-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+
+      .checksum-row {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .checksum-value {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        word-break: break-all;
+        flex: 1;
+        margin: 0;
+      }
+
+      .checksum-help {
+        margin: 14px 0 0;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      .checksum-help code {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--ink-secondary);
+        background: var(--surface-muted);
+        padding: 2px 6px;
+        border-radius: 5px;
+      }
+
+      /* Changelog */
+      .changelog-list {
+        border-top: 1px solid var(--border);
+      }
+
+      .changelog-entry {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .changelog-meta {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .changelog-version {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .changelog-date {
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      .changelog-items {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--ink-secondary);
+        font-size: 0.94rem;
+      }
+
+      .changelog-items li + li {
+        margin-top: 6px;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--surface);
+        padding: 40px 0 48px;
+      }
+
+      .footer-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .footer-brand {
+        margin: 0 0 6px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--ink);
+      }
+
+      .footer-copy {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        font-size: 0.9rem;
+        color: var(--ink-secondary);
+      }
+
+      .footer-links a {
+        border-bottom: 1px solid transparent;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      @media (min-width: 720px) {
+        .nav-links {
+          display: flex;
+        }
+
+        .features-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+
+        .install-list {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .checksum-row {
+          flex-direction: row;
+          align-items: stretch;
+        }
+
+        .changelog-entry {
+          grid-template-columns: 200px 1fr;
+          gap: 32px;
+        }
+
+        .footer-grid {
+          flex-direction: row;
+          align-items: flex-start;
+          justify-content: space-between;
+        }
+      }
+
+      @media (min-width: 960px) {
+        .hero {
+          padding: 72px 0 76px;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1.18fr 0.82fr;
+          gap: 48px;
+        }
+
+        .section {
+          padding: 72px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand" id="nav-brand">YOUR_APP_NAME</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#install">Install guide</a>
+          <a href="#verify">Checksum</a>
+          <a href="#changelog">Changelog</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+        <a
+          href="https://YOUR_DOMAIN.com/downloads/your-app-latest.apk"
+          class="btn btn-primary btn-sm"
+          id="nav-download-btn"
+          download
+        >
+          Download APK
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="kicker">Official Android Release · Direct APK Distribution</p>
+            <h1 class="hero-title" id="hero-title">YOUR_APP_NAME</h1>
+            <p class="hero-tagline" id="hero-tagline">
+              Replace this tagline with a short, honest description of what your Android app does for users.
+            </p>
+            <div class="meta-line" aria-label="Release details">
+              <span class="meta-item">Version <strong id="meta-version">vX.Y.Z</strong></span>
+              <span class="meta-item"><span class="meta-sep" aria-hidden="true">·</span><span id="meta-android">Android X.X+</span></span>
+              <span class="meta-item"><span class="meta-sep" aria-hidden="true">·</span><span id="meta-size">XX MB</span></span>
+              <span class="meta-item"><span class="meta-sep" aria-hidden="true">·</span><span>Updated <span id="meta-date">YYYY-MM-DD</span></span></span>
+            </div>
+            <div class="hero-actions">
+              <a
+                href="https://YOUR_DOMAIN.com/downloads/your-app-latest.apk"
+                class="btn btn-primary btn-lg"
+                id="hero-download-btn"
+                download
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span>Download APK</span>
+              </a>
+              <a href="#install" class="btn btn-secondary btn-lg">How to install</a>
+            </div>
+            <p class="download-note" id="download-note">
+              Not distributed on Google Play Store. Always verify the SHA-256 checksum below after downloading.
+            </p>
+          </div>
+
+          <aside class="release-card" aria-label="Package information">
+            <div>
+              <div class="release-head">
+                <div class="app-icon-wrap" id="app-icon-container">
+                  <img
+                    src="./assets/logo.png"
+                    alt="YOUR_APP_NAME icon"
+                    referrerpolicy="no-referrer"
+                    id="app-logo-img"
+                  />
+                </div>
+                <div>
+                  <h2 class="release-name" id="card-app-name">YOUR_APP_NAME</h2>
+                  <p class="release-package" id="card-package">com.example.yourapp</p>
+                </div>
+              </div>
+
+              <dl class="spec-list" style="margin-top: 20px;">
+                <div class="spec-row">
+                  <dt>Current version</dt>
+                  <dd id="spec-version">vX.Y.Z</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Minimum Android</dt>
+                  <dd id="spec-android">Android X.X+</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>APK file size</dt>
+                  <dd id="spec-size">XX MB</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Last updated</dt>
+                  <dd id="spec-date">YYYY-MM-DD</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>SHA-256 preview</dt>
+                  <dd class="spec-mono" id="spec-sha-preview">Pending</dd>
+                </div>
+              </dl>
+            </div>
+            <p class="release-summary-note" id="release-notes-summary">
+              Replace with your short latest release summary in version.json.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Replace these cards ONLY with real features verified in your Android codebase -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What’s inside the app</h2>
+            <p class="section-desc">
+              List only real features implemented in your Android source code. Replace the four placeholders below before publishing.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-item">
+              <p class="feature-index">01</p>
+              <h3 class="feature-title">REPLACE_FEATURE_1_TITLE</h3>
+              <p class="feature-body">
+                Describe your first verified Android feature in one clear sentence without hype or unimplemented claims.
+              </p>
+            </article>
+            <article class="feature-item">
+              <p class="feature-index">02</p>
+              <h3 class="feature-title">REPLACE_FEATURE_2_TITLE</h3>
+              <p class="feature-body">
+                Describe your second verified feature, matching what exists in your app’s actual screens and code.
+              </p>
+            </article>
+            <article class="feature-item">
+              <p class="feature-index">03</p>
+              <h3 class="feature-title">REPLACE_FEATURE_3_TITLE</h3>
+              <p class="feature-body">
+                Describe your third verified feature, such as offline access, notifications, or media handling if used.
+              </p>
+            </article>
+            <article class="feature-item">
+              <p class="feature-index">04</p>
+              <h3 class="feature-title">REPLACE_FEATURE_4_TITLE</h3>
+              <p class="feature-body">
+                Describe your fourth verified feature or remove unused cards so the list stays strictly accurate.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="install">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">How to install on Android</h2>
+            <p class="section-desc">
+              Because this app is installed directly as an APK outside the Play Store, Android will ask you to allow installation from your browser once.
+            </p>
+          </div>
+
+          <ol class="install-list">
+            <li class="install-step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="step-title">Download the APK file</h3>
+                <p class="step-body">
+                  Tap the “Download APK” button above. Wait until the download finishes in your browser’s Downloads list.
+                </p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="step-title">Open the downloaded file</h3>
+                <p class="step-body">
+                  Tap the completed notification or open your Files app, navigate to Downloads, and select the APK file.
+                </p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="step-title">Allow “Install unknown apps”</h3>
+                <p class="step-body">
+                  If prompted, open Settings and enable “Allow from this source” for your browser or file manager (on older Android versions, enable “Unknown sources” in Security settings).
+                </p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="step-num" aria-hidden="true">4</span>
+              <div>
+                <h3 class="step-title">Confirm and open the app</h3>
+                <p class="step-body">
+                  Tap “Install”, wait a few seconds for Android to verify the package, then tap “Open”. You can disable the install permission afterward if you prefer.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="verify">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Verify file integrity (SHA-256)</h2>
+            <p class="section-desc">
+              Compare this checksum with your downloaded APK to confirm the file has not been modified or corrupted.
+            </p>
+          </div>
+
+          <div class="checksum-box">
+            <strong style="font-size: 0.9rem;">Official APK SHA-256 Checksum</strong>
+            <div class="checksum-row">
+              <pre class="checksum-value" id="sha256-value">REPLACE_WITH_SHA256_CHECKSUM</pre>
+              <button type="button" class="btn btn-secondary" id="copy-sha-btn">
+                Copy
+              </button>
+            </div>
+            <p class="checksum-help">
+              On Linux or macOS run <code>sha256sum your-app.apk</code> (or <code>shasum -a 256 your-app.apk</code>). On Windows PowerShell run <code>Get-FileHash your-app.apk -Algorithm SHA256</code>.
+            </p>
+            <span id="copy-status" role="status" aria-live="polite" style="position:absolute;left:-9999px;"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="changelog">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Changelog & release notes</h2>
+            <p class="section-desc">
+              Updates are loaded automatically from <code>version.json</code> so you only need to update one file for new releases.
+            </p>
+          </div>
+
+          <div class="changelog-list" id="changelog-list">
+            <article class="changelog-entry">
+              <div class="changelog-meta">
+                <p class="changelog-version">vX.Y.Z</p>
+                <p class="changelog-date">YYYY-MM-DD</p>
+              </div>
+              <ul class="changelog-items">
+                <li>Replace this entry in version.json with your real release notes.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-brand" id="footer-brand">YOUR_APP_NAME</p>
+          <p class="footer-copy">
+            Contact: <a href="mailto:YOUR_SUPPORT_EMAIL@example.com" id="footer-email">YOUR_SUPPORT_EMAIL@example.com</a>
+          </p>
+          <p class="footer-copy" style="margin-top: 4px;">
+            © <span id="footer-year">2026</span> YOUR_DEVELOPER_NAME. All rights reserved.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="#install">Install Guide</a>
+          <a href="#verify">SHA-256 Checksum</a>
+          <a href="#changelog">Changelog</a>
+          <!-- Optional: replace with your real public repository URL or remove this line -->
+          <a href="https://github.com/YOUR_USERNAME/YOUR_REPO" rel="noopener noreferrer">Source / GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Safe fallback SVG icon if ./assets/logo.png is not uploaded yet
+        var logoImg = document.getElementById("app-logo-img");
+        var iconContainer = document.getElementById("app-icon-container");
+        if (logoImg && iconContainer) {
+          logoImg.addEventListener("error", function () {
+            logoImg.style.display = "none";
+            var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("viewBox", "0 0 24 24");
+            svg.setAttribute("fill", "none");
+            svg.setAttribute("stroke", "currentColor");
+            svg.setAttribute("stroke-width", "2.2");
+            svg.setAttribute("stroke-linecap", "round");
+            svg.setAttribute("stroke-linejoin", "round");
+            svg.setAttribute("class", "app-icon-fallback");
+            svg.setAttribute("aria-hidden", "true");
+            var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", "M12 3v12m0 0-5-5m5 5 5-5M5 20h14");
+            svg.appendChild(path);
+            iconContainer.appendChild(svg);
+          });
+        }
+
+        function setText(id, value) {
+          if (typeof value !== "string" || !value.trim()) return;
+          var el = document.getElementById(id);
+          if (el) el.textContent = value.trim();
+        }
+
+        function isSafeDownloadUrl(url) {
+          if (typeof url !== "string") return false;
+          var trimmed = url.trim();
+          return (
+            trimmed.indexOf("https://") === 0 ||
+            trimmed.indexOf("http://") === 0 ||
+            trimmed.indexOf("./") === 0 ||
+            trimmed.indexOf("/") === 0
+          );
+        }
+
+        function formatMinAndroid(val) {
+          if (typeof val !== "string" || !val.trim()) return "";
+          var trimmed = val.trim();
+          if (trimmed.toLowerCase().indexOf("android") === 0) return trimmed;
+          return "Android " + trimmed + (trimmed.slice(-1) === "+" ? "" : "+");
+        }
+
+        function formatShaPreview(sha) {
+          if (typeof sha !== "string" || !sha.trim()) return "Pending";
+          var clean = sha.trim();
+          if (clean.length <= 16 || clean.indexOf("REPLACE_") === 0) {
+            return clean.indexOf("REPLACE_") === 0 ? "Pending" : clean;
+          }
+          return clean.slice(0, 8) + "…" + clean.slice(-6);
+        }
+
+        function updateDownloadLinks(url) {
+          if (!isSafeDownloadUrl(url)) return;
+          var ids = ["nav-download-btn", "hero-download-btn"];
+          ids.forEach(function (id) {
+            var link = document.getElementById(id);
+            if (link) link.setAttribute("href", url.trim());
+          });
+        }
+
+        function renderChangelog(entries) {
+          var container = document.getElementById("changelog-list");
+          if (!container || !Array.isArray(entries) || entries.length === 0) return;
+
+          var fragment = document.createDocumentFragment();
+          var renderedAny = false;
+
+          entries.forEach(function (entry) {
+            if (!entry || typeof entry !== "object") return;
+            var article = document.createElement("article");
+            article.className = "changelog-entry";
+
+            var meta = document.createElement("div");
+            meta.className = "changelog-meta";
+
+            var versionEl = document.createElement("p");
+            versionEl.className = "changelog-version";
+            versionEl.textContent =
+              typeof entry.version === "string" && entry.version.trim()
+                ? entry.version.trim()
+                : "Release";
+
+            var dateEl = document.createElement("p");
+            dateEl.className = "changelog-date";
+            dateEl.textContent =
+              typeof entry.date === "string" && entry.date.trim()
+                ? entry.date.trim()
+                : "";
+
+            meta.appendChild(versionEl);
+            if (dateEl.textContent) meta.appendChild(dateEl);
+
+            var list = document.createElement("ul");
+            list.className = "changelog-items";
+
+            var changes = Array.isArray(entry.changes)
+              ? entry.changes
+              : typeof entry.notes === "string"
+                ? [entry.notes]
+                : [];
+
+            changes.forEach(function (item) {
+              if (typeof item !== "string" || !item.trim()) return;
+              var li = document.createElement("li");
+              li.textContent = item.trim();
+              list.appendChild(li);
+            });
+
+            if (list.children.length > 0) {
+              article.appendChild(meta);
+              article.appendChild(list);
+              fragment.appendChild(article);
+              renderedAny = true;
+            }
+          });
+
+          if (renderedAny) {
+            container.textContent = "";
+            container.appendChild(fragment);
+          }
+        }
+
+        function applyManifest(data) {
+          if (!data || typeof data !== "object") return;
+
+          if (data.appName) {
+            setText("nav-brand", data.appName);
+            setText("hero-title", data.appName);
+            setText("card-app-name", data.appName);
+            setText("footer-brand", data.appName);
+            document.title = data.appName + " — Official Direct APK Download for Android";
+            if (logoImg) logoImg.alt = data.appName + " icon";
+          }
+
+          if (data.packageName) setText("card-package", data.packageName);
+
+          if (data.version) {
+            setText("meta-version", data.version);
+            setText("spec-version", data.version);
+          }
+
+          if (data.minAndroid) {
+            var formattedAndroid = formatMinAndroid(data.minAndroid);
+            setText("meta-android", formattedAndroid);
+            setText("spec-android", formattedAndroid);
+          }
+
+          if (data.fileSize) {
+            setText("meta-size", data.fileSize);
+            setText("spec-size", data.fileSize);
+          }
+
+          if (data.updatedAt) {
+            setText("meta-date", data.updatedAt);
+            setText("spec-date", data.updatedAt);
+          }
+
+          if (data.releaseNotes) {
+            setText("release-notes-summary", data.releaseNotes);
+          }
+
+          if (data.apkUrl) {
+            updateDownloadLinks(data.apkUrl);
+          }
+
+          if (data.sha256) {
+            setText("sha256-value", data.sha256);
+            setText("spec-sha-preview", formatShaPreview(data.sha256));
+          }
+
+          if (Array.isArray(data.changelog)) {
+            renderChangelog(data.changelog);
+          }
+
+          // Update JSON-LD structured data when values are available
+          var schemaEl = document.getElementById("schema-jsonld");
+          if (schemaEl) {
+            try {
+              var schema = JSON.parse(schemaEl.textContent || "{}");
+              if (data.appName) schema.name = data.appName;
+              if (data.version) schema.softwareVersion = data.version;
+              if (data.fileSize) schema.fileSize = data.fileSize;
+              if (data.updatedAt) schema.dateModified = data.updatedAt;
+              if (isSafeDownloadUrl(data.apkUrl)) schema.downloadUrl = data.apkUrl;
+              schemaEl.textContent = JSON.stringify(schema);
+            } catch (_) {
+              // Keep existing JSON-LD untouched on parse errors
+            }
+          }
+        }
+
+        // Dynamic footer year
+        var yearEl = document.getElementById("footer-year");
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        // Copy SHA-256 checksum button with fallback for older/non-HTTPS browsers
+        var copyBtn = document.getElementById("copy-sha-btn");
+        var shaEl = document.getElementById("sha256-value");
+        var statusEl = document.getElementById("copy-status");
+        var copyTimer = null;
+
+        function markCopied() {
+          if (!copyBtn) return;
+          copyBtn.textContent = "Copied";
+          copyBtn.style.backgroundColor = "#ECFDF5";
+          copyBtn.style.borderColor = "#0D7A5F";
+          copyBtn.style.color = "#065F46";
+          if (statusEl) statusEl.textContent = "SHA-256 checksum copied to clipboard.";
+          if (copyTimer) window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(function () {
+            copyBtn.textContent = "Copy";
+            copyBtn.style.backgroundColor = "";
+            copyBtn.style.borderColor = "";
+            copyBtn.style.color = "";
+          }, 2200);
+        }
+
+        function fallbackCopy(text) {
+          var textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand("copy");
+            markCopied();
+          } catch (_) {
+            if (statusEl) statusEl.textContent = "Unable to copy automatically. Please copy manually.";
+          }
+          document.body.removeChild(textarea);
+        }
+
+        if (copyBtn && shaEl) {
+          copyBtn.addEventListener("click", function () {
+            var text = (shaEl.textContent || "").trim();
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+                fallbackCopy(text);
+              });
+            } else {
+              fallbackCopy(text);
+            }
+          });
+        }
+
+        // Load latest manifest dynamically from ./version.json (safe silent fallback)
+        if (window.fetch) {
+          window
+            .fetch("./version.json", { cache: "no-store" })
+            .then(function (response) {
+              if (!response.ok) return null;
+              return response.json();
+            })
+            .then(function (data) {
+              if (data) applyManifest(data);
+            })
+            .catch(function () {
+              // Keeps built-in fallback values when opened locally via file:// or offline
+            });
+        }
+      })();
+    </script>
+  </body>
+</html>
