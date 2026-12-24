@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR_DOMAIN.com/sitemap.xml
+Sitemap: https://sachineditswork-lgtm.github.io/bseb10-download/sitemap.xml

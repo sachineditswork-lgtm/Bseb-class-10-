@@ -14,22 +14,28 @@ import {
 } from './utils/manifest';
 import { PrivacyView } from './components/PrivacyView';
 
+const RELEASES_URL = 'https://github.com/sachineditswork-lgtm/bseb10-download/releases/latest';
+
 const DEFAULT_MANIFEST: ReleaseManifest = {
-  appName: 'YOUR_APP_NAME',
-  packageName: 'com.example.yourapp',
-  version: 'REPLACE_VERSION',
-  minAndroid: 'REPLACE_MIN_ANDROID',
-  fileSize: 'REPLACE_FILE_SIZE',
-  updatedAt: 'YYYY-MM-DD',
-  apkUrl: 'https://YOUR_DOMAIN.com/downloads/your-app-latest.apk',
+  appName: 'BSEB CLASS 10',
+  packageName: 'com.bsebclass10.app',
+  version: '1.0.0',
+  minAndroid: 'Android 7.0+ (API 24)',
+  fileSize: 'Update after APK upload',
+  updatedAt: '2026-12-24',
+  apkUrl: RELEASES_URL,
   sha256: 'REPLACE_WITH_SHA256_CHECKSUM',
-  releaseNotes: 'Replace with a brief summary of your latest release.',
+  releaseNotes:
+    'BSEB CLASS 10 v1.0.0 — All-subject objective quiz with voice narration, live friends chat & competition rooms, watermarked PDF export with answers, daily study reminders, help video guides, and in-app update alerts.',
   changelog: [
     {
-      version: 'REPLACE_VERSION',
-      date: 'YYYY-MM-DD',
+      version: '1.0.0',
+      date: '2026-12-24',
       changes: [
-        'Replace this entry in version.json with your real release notes.',
+        'All-subject objective quiz (Math, Science, Social Science, Hindi, Sanskrit) with elapsed timer and live voice narration.',
+        'Friends chat using 8-digit UID (sent/read ticks, 15-min edit/delete) and live multiplayer Competition Rooms.',
+        'Subject-wise question bank search and watermarked PDF export with inline answers and explanations.',
+        'Daily automatic study reminder notifications, interactive Help Video Guides, and in-app update alerts.',
       ],
     },
   ],
@@ -38,23 +44,23 @@ const DEFAULT_MANIFEST: ReleaseManifest = {
 const FEATURES = [
   {
     index: '01',
-    title: 'REPLACE_FEATURE_1_TITLE',
-    body: 'Describe your first verified Android feature in one clear sentence without hype or unimplemented claims.',
+    title: 'All-Subject Objective Quiz & Voice Guide',
+    body: 'Math, Science, Social Science, Hindi aur Sanskrit ke objective quiz with elapsed timer, live audio narration, aur galat answer par voice ke saath sahi answer batane ka feature.',
   },
   {
     index: '02',
-    title: 'REPLACE_FEATURE_2_TITLE',
-    body: 'Describe your second verified feature, matching what exists in your app’s actual screens and code.',
+    title: 'Friends Chat & Live Competition Rooms',
+    body: '8-digit UID se friends add karke 1-to-1 live chat (sent/read ticks, 15-min edit/delete) aur saare subjects ke multiplayer Competition Rooms.',
   },
   {
     index: '03',
-    title: 'REPLACE_FEATURE_3_TITLE',
-    body: 'Describe your third verified feature, such as offline access, notifications, or media handling if used.',
+    title: 'Question Bank & PDF Export',
+    body: 'Subject-wise question bank search aur ek hi watermarked PDF mein sawaalon ke saath inline answers aur explanations export karne ki suvidha.',
   },
   {
     index: '04',
-    title: 'REPLACE_FEATURE_4_TITLE',
-    body: 'Describe your fourth verified feature or remove unused cards so the list stays strictly accurate.',
+    title: 'Daily Study Reminders & Help Videos',
+    body: 'Daily automatic study reminder notifications, Settings mein interactive Help Video Guides (voice narration ke saath), aur app kholte hi naye update ka alert.',
   },
 ];
 
@@ -86,6 +92,7 @@ export default function App() {
   const [view, setView] = useState<'download' | 'privacy'>('download');
   const [copied, setCopied] = useState(false);
   const [copyMessage, setCopyMessage] = useState('');
+  const [logoFailed, setLogoFailed] = useState(false);
 
   const minAndroidText = formatMinAndroid(manifest.minAndroid);
   const shaPreview = formatShaPreview(manifest.sha256);
@@ -202,8 +209,8 @@ export default function App() {
 
           <a
             href={manifest.apkUrl}
-            download
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-[10px] bg-[#0d7a5f] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#095e49] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d7a5f]"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-[10px] bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0a1d30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
           >
             Download APK
           </a>
@@ -211,24 +218,55 @@ export default function App() {
       </header>
 
       <main id="main-content">
-        <section id="top" className="border-b border-slate-200 bg-white py-11 lg:py-20">
-          <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-stretch gap-10 px-5 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
-            <div className="flex flex-col justify-center">
-              <p className="mb-3.5 text-sm font-medium text-[#065f46]">
+        <section id="top" className="border-b border-slate-200 bg-white py-12 lg:py-16">
+          <div className="mx-auto max-w-[1080px] px-5">
+            <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
+              <div className="mb-6 flex h-[148px] w-[148px] shrink-0 items-center justify-center overflow-hidden rounded-[32px] border border-slate-200 bg-white text-[#0f2942] shadow-[0_14px_36px_-14px_rgba(15,41,66,0.16)] lg:h-[176px] lg:w-[176px] lg:rounded-[38px]">
+                {logoFailed ? (
+                  <Download className="h-14 w-14" aria-hidden="true" />
+                ) : (
+                  <img
+                    src="/assets/aistudio/1798122447772_bb43b08b.png"
+                    alt={`${manifest.appName} icon`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setLogoFailed(true)}
+                    className="h-full w-full scale-[1.22] object-contain"
+                  />
+                )}
+              </div>
+
+              <p className="mb-2.5 text-sm font-medium text-[#0f2942]">
                 Official Android Release <span aria-hidden="true">·</span> Direct APK Distribution
               </p>
               <h1
-                className="mb-4 text-[clamp(2.15rem,4.4vw,3.35rem)] font-bold leading-[1.08] tracking-[-0.03em] text-slate-900"
+                className="mb-3 text-[clamp(2.1rem,4.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-slate-900"
                 style={{ textWrap: 'balance' }}
               >
                 {manifest.appName}
               </h1>
-              <p className="mb-6 max-w-[56ch] text-[1.075rem] leading-relaxed text-slate-600">
-                Replace this tagline with a short, honest description of what your Android app does for users.
+              <p className="mb-7 max-w-[54ch] text-[1.05rem] leading-relaxed text-slate-600">
+                Bihar Board Class 10 students ke liye all-subject objective quiz with voice narration, live friends chat, competition rooms, aur PDF export.
               </p>
 
+              <div className="flex w-full flex-col items-center justify-center gap-3">
+                <a
+                  href={manifest.apkUrl}
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[60px] w-full max-w-[340px] shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-[14px] bg-[#0f2942] px-10 py-4 text-[1.125rem] font-bold text-white shadow-[0_10px_24px_-10px_rgba(15,41,66,0.45)] transition-colors hover:bg-[#0a1d30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
+                >
+                  <Download className="h-6 w-6" aria-hidden="true" />
+                  <span>Download APK</span>
+                </a>
+                <a
+                  href="#install"
+                  className="border-b border-slate-300 py-0.5 text-sm font-semibold text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-900"
+                >
+                  How to install on Android
+                </a>
+              </div>
+
               <div
-                className="mb-7 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm text-slate-500 tabular-nums"
+                className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-sm text-slate-500 tabular-nums"
                 aria-label="Release details"
               >
                 <span className="inline-flex items-center whitespace-nowrap">
@@ -248,82 +286,58 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={manifest.apkUrl}
-                  download
-                  className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] bg-[#0d7a5f] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#095e49] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d7a5f]"
-                >
-                  <Download className="h-5 w-5" aria-hidden="true" />
-                  <span>Download APK</span>
-                </a>
-                <a
-                  href="#install"
-                  className="inline-flex min-h-[50px] shrink-0 items-center justify-center whitespace-nowrap rounded-[10px] border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d7a5f]"
-                >
-                  How to install
-                </a>
-              </div>
-
-              <p className="mt-4 text-[0.825rem] text-slate-500">
-                Not distributed on Google Play Store. Always verify the SHA-256 checksum below after downloading.
+              <p className="mt-2.5 text-[0.825rem] text-slate-500">
+                Not distributed on Google Play Store. Download only from the official GitHub Releases page and verify the SHA-256 checksum below.
               </p>
             </div>
 
             <aside
-              className="flex flex-col justify-between gap-5 rounded-[14px] border border-slate-200 bg-[#f7f8fa] p-6"
+              className="mx-auto mt-9 max-w-[820px] rounded-[14px] border border-slate-200 bg-[#f7f8fa] px-6 py-5 text-left"
               aria-label="Package information"
             >
-              <div>
-                <div className="flex items-center gap-4">
-                  <div className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[14px] bg-[#0d7a5f] text-white">
-                    <Download className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="truncate text-lg font-bold tracking-tight text-slate-900">
-                      {manifest.appName}
-                    </h2>
-                    <p className="break-all font-mono text-xs text-slate-500">
-                      {manifest.packageName}
-                    </p>
-                  </div>
-                </div>
-
-                <dl className="mt-5 border-t border-slate-200 text-sm">
-                  <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
-                    <dt className="shrink-0 whitespace-nowrap text-slate-500">Current version</dt>
-                    <dd className="text-right font-semibold text-slate-900 tabular-nums">
-                      {manifest.version}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
-                    <dt className="shrink-0 whitespace-nowrap text-slate-500">Minimum Android</dt>
-                    <dd className="text-right font-semibold text-slate-900 tabular-nums">
-                      {minAndroidText}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
-                    <dt className="shrink-0 whitespace-nowrap text-slate-500">APK file size</dt>
-                    <dd className="text-right font-semibold text-slate-900 tabular-nums">
-                      {manifest.fileSize}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
-                    <dt className="shrink-0 whitespace-nowrap text-slate-500">Last updated</dt>
-                    <dd className="text-right font-semibold text-slate-900 tabular-nums">
-                      {manifest.updatedAt}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
-                    <dt className="shrink-0 whitespace-nowrap text-slate-500">SHA-256 preview</dt>
-                    <dd className="text-right font-mono text-xs font-medium text-slate-900">
-                      {shaPreview}
-                    </dd>
-                  </div>
-                </dl>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-slate-200 pb-3.5">
+                <h2 className="text-base font-bold tracking-tight text-slate-900">
+                  {manifest.appName}
+                </h2>
+                <p className="break-all font-mono text-xs text-slate-500">
+                  {manifest.packageName}
+                </p>
               </div>
 
-              <p className="text-sm leading-relaxed text-slate-600">{manifest.releaseNotes}</p>
+              <dl className="text-sm">
+                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
+                  <dt className="shrink-0 whitespace-nowrap text-slate-500">Current version</dt>
+                  <dd className="text-right font-semibold text-slate-900 tabular-nums">
+                    {manifest.version}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
+                  <dt className="shrink-0 whitespace-nowrap text-slate-500">Minimum Android</dt>
+                  <dd className="text-right font-semibold text-slate-900 tabular-nums">
+                    {minAndroidText}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
+                  <dt className="shrink-0 whitespace-nowrap text-slate-500">APK file size</dt>
+                  <dd className="text-right font-semibold text-slate-900 tabular-nums">
+                    {manifest.fileSize}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
+                  <dt className="shrink-0 whitespace-nowrap text-slate-500">Last updated</dt>
+                  <dd className="text-right font-semibold text-slate-900 tabular-nums">
+                    {manifest.updatedAt}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-3">
+                  <dt className="shrink-0 whitespace-nowrap text-slate-500">SHA-256 preview</dt>
+                  <dd className="text-right font-mono text-xs font-medium text-slate-900">
+                    {shaPreview}
+                  </dd>
+                </div>
+              </dl>
+
+              <p className="mt-3.5 text-sm leading-relaxed text-slate-600">{manifest.releaseNotes}</p>
             </aside>
           </div>
         </section>
@@ -335,7 +349,7 @@ export default function App() {
                 What’s inside the app
               </h2>
               <p className="text-[0.975rem] text-slate-600">
-                List only real features implemented in your Android source code. Replace the four placeholders below before publishing.
+                BSEB CLASS 10 ke key study, chat, competition, aur export features jo exam preparation ko simple banate hain.
               </p>
             </div>
 
@@ -414,9 +428,9 @@ export default function App() {
                   type="button"
                   onClick={handleCopyChecksum}
                   aria-label="Copy SHA-256 checksum"
-                  className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d7a5f] ${
+                  className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942] ${
                     copied
-                      ? 'border-[#0d7a5f] bg-[#ecfdf5] text-[#065f46]'
+                      ? 'border-[#0f2942] bg-[#eef3f8] text-[#0f2942]'
                       : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-50'
                   }`}
                 >
@@ -460,7 +474,7 @@ export default function App() {
               <p className="text-[0.975rem] text-slate-600">
                 Updates are loaded from{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
-                  website/version.json
+                  version.json
                 </code>{' '}
                 so you only need to update one file for new releases.
               </p>
@@ -495,14 +509,14 @@ export default function App() {
             <p className="text-sm text-slate-500">
               Contact:{' '}
               <a
-                href="mailto:YOUR_SUPPORT_EMAIL@example.com"
+                href="mailto:sachinedits.work@gmail.com"
                 className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
               >
-                YOUR_SUPPORT_EMAIL@example.com
+                sachinedits.work@gmail.com
               </a>
             </p>
             <p className="mt-1 text-sm text-slate-500">
-              © {new Date().getFullYear()} YOUR_DEVELOPER_NAME. All rights reserved.
+              © {new Date().getFullYear()} Sachin Kumar. All rights reserved.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600">
@@ -535,11 +549,11 @@ export default function App() {
               Changelog
             </a>
             <a
-              href="https://github.com/YOUR_USERNAME/YOUR_REPO"
+              href={RELEASES_URL}
               rel="noopener noreferrer"
               className="border-b border-transparent transition-colors hover:border-slate-900 hover:text-slate-900"
             >
-              Source / GitHub
+              Official Releases
             </a>
           </div>
         </div>

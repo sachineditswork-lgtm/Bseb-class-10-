@@ -3,24 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Policy — YOUR_APP_NAME</title>
+    <title>Privacy Policy — BSEB CLASS 10</title>
     <meta
       name="description"
-      content="Read the Privacy Policy for YOUR_APP_NAME explaining permissions, data storage, notifications, and how to request data deletion."
+      content="Privacy Policy for BSEB CLASS 10 by Sachin Kumar explaining Android permissions, Firebase data usage, notifications, zero-permission Photo Picker, and data deletion contact."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://YOUR_DOMAIN.com/privacy.html" />
+    <link rel="canonical" href="https://sachineditswork-lgtm.github.io/bseb10-download/privacy.html" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Privacy Policy — YOUR_APP_NAME" />
+    <meta property="og:site_name" content="BSEB CLASS 10" />
+    <meta property="og:title" content="Privacy Policy — BSEB CLASS 10" />
     <meta
       property="og:description"
-      content="Transparent information on permissions, data handling, and user deletion requests for YOUR_APP_NAME."
+      content="Transparent details on Android permissions, Firebase services, notifications, and data deletion requests for BSEB CLASS 10."
     />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D7A5F'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M19 46h26' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
-    />
+    <meta property="og:url" content="https://sachineditswork-lgtm.github.io/bseb10-download/privacy.html" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,8 +35,8 @@
         --ink: #0f172a;
         --ink-secondary: #475569;
         --ink-muted: #64748b;
-        --accent: #0d7a5f;
-        --accent-hover: #095e49;
+        --accent: #0f2942;
+        --accent-hover: #0a1d30;
         --radius: 14px;
         --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -146,16 +145,6 @@
         font-size: 1rem;
       }
 
-      .meta-note {
-        margin: 0 0 28px;
-        padding: 14px 16px;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        font-size: 0.9rem;
-        color: var(--ink-secondary);
-      }
-
       section {
         padding-top: 24px;
         margin-top: 24px;
@@ -212,7 +201,7 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="./index.html" class="brand">YOUR_APP_NAME</a>
+        <a href="./index.html" class="brand">BSEB CLASS 10</a>
         <a href="./index.html" class="back-link">Back to download</a>
       </div>
     </header>
@@ -220,65 +209,63 @@
     <main class="policy-shell">
       <div class="container">
         <article class="policy-card">
-          <p class="eyebrow">Effective date: YYYY-MM-DD · Package: <code>com.example.yourapp</code></p>
+          <p class="eyebrow">Effective date: 2026-12-24 · Package: <code>com.bsebclass10.app</code></p>
           <h1>Privacy Policy</h1>
           <p class="intro">
-            This Privacy Policy explains how <strong>YOUR_APP_NAME</strong>, developed by <strong>YOUR_DEVELOPER_NAME</strong>, handles information when you download and use the Android application.
-          </p>
-
-          <p class="meta-note">
-            <strong>Template note:</strong> No Android manifest or source files were present when this template was generated. Keep only the sections below that match the real permissions and SDKs declared in your <code>AndroidManifest.xml</code> and <code>build.gradle.kts</code>, and delete any unused sections before publishing.
+            This Privacy Policy explains how <strong>BSEB CLASS 10</strong>, developed by <strong>Sachin Kumar</strong>, uses Android permissions and handles your information when you use the app.
           </p>
 
           <section>
-            <h2>1. Account &amp; Authentication</h2>
+            <h2>1. Android Permissions Used</h2>
             <p>
-              <strong>[Edit or remove if your app has no login.]</strong> Describe what account information is collected during sign-in (for example, email address, display name, or authentication provider UID) and which service processes authentication (e.g., Firebase Authentication or your own server).
+              BSEB CLASS 10 requests only the permissions declared in its <code>AndroidManifest.xml</code> that are required for core app functionality:
+            </p>
+            <ul>
+              <li>
+                <code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Firebase Authentication, Cloud Firestore sync, friends chat, competition rooms, aur app updates check karne ke liye.
+              </li>
+              <li>
+                <code>POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code>: Daily automatic study reminder notifications dikhane aur phone restart ke baad reminder schedule active rakhne ke liye.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>2. Zero Broad Storage Permissions</h2>
+            <p>
+              Profile photo upload ke liye Android ka zero-permission Photo Picker use hota hai. App aapki gallery, photos, ya files ki broad storage permission nahi maangta — sirf wahi image process hoti hai jise aap khud select karte hain.
             </p>
           </section>
 
           <section>
-            <h2>2. Database &amp; Cloud Storage</h2>
+            <h2>3. Account, Database &amp; Local Preferences</h2>
+            <ul>
+              <li>
+                <strong>Firebase Authentication:</strong> Google Sign-In, Email, ya UID + Password ke zariye secure account sign-in ke liye use hota hai.
+              </li>
+              <li>
+                <strong>Cloud Firestore:</strong> Aapka profile, 8-digit UID, quiz progress, friends list, private 1-to-1 chat messages, aur live Competition Room activity sync karne ke liye store hota hai.
+              </li>
+              <li>
+                <strong>Android DataStore:</strong> App ki local preferences aur study reminder settings aapke device par locally store hoti hain.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>4. Data Sharing &amp; Security</h2>
             <p>
-              <strong>[Edit or remove if your app stores data locally only.]</strong> Specify what user content or app records are stored on your backend/database (such as Cloud Firestore, SQL database, or REST API) and whether any data remains strictly on the user’s device.
+              Hum aapka personal data kisi advertiser ko sell ya share nahi karte. Network communication HTTPS/TLS aur Firebase security rules ke zariye protect ki jati hai. Official APK download karne ke liye sirf hamare <a href="https://github.com/sachineditswork-lgtm/bseb10-download/releases/latest" rel="noopener noreferrer">GitHub Releases</a> page ka use karein aur download page par SHA-256 checksum verify karein.
             </p>
           </section>
 
           <section>
-            <h2>3. Notifications</h2>
+            <h2>5. Data Deletion &amp; Contact</h2>
             <p>
-              <strong>[Edit or remove if <code>POST_NOTIFICATIONS</code> is not used.]</strong> If your app sends push or local notifications, explain why they are sent (for example, reminders or important updates), whether a device push token is stored, and note that users can disable notifications anytime in Android Settings.
-            </p>
-          </section>
-
-          <section>
-            <h2>4. Media, Camera &amp; Storage Permissions</h2>
-            <p>
-              <strong>[Edit or remove based on your <code>AndroidManifest.xml</code>.]</strong> List each sensitive runtime permission your app actually requests (such as <code>READ_MEDIA_IMAGES</code>, <code>READ_EXTERNAL_STORAGE</code>, or <code>CAMERA</code>), why it is needed, and whether selected files stay on-device or are uploaded to a server.
-            </p>
-          </section>
-
-          <section>
-            <h2>5. Third-Party Services &amp; Data Sharing</h2>
-            <p>
-              List any third-party SDKs integrated in your build (for example, Firebase services, crash reporting, or analytics). State clearly whether you sell personal data or share it with advertisers.
-            </p>
-          </section>
-
-          <section>
-            <h2>6. Data Retention &amp; Security</h2>
-            <p>
-              Describe how long user data is retained and the practical measures used to protect it in transit (HTTPS/TLS) and at rest. Note that users downloading the APK directly should always verify the SHA-256 checksum listed on the <a href="./index.html#verify">download page</a>.
-            </p>
-          </section>
-
-          <section>
-            <h2>7. User Data Deletion &amp; Contact</h2>
-            <p>
-              You can request access to, correction of, or permanent deletion of your account and associated data at any time by emailing us at <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a> with your account email or user identifier. We will respond within <strong>[e.g., 7–30 days]</strong>.
+              Agar aap apna account ya stored data delete karwana chahte hain ya privacy se juda koi sawaal puchna chahte hain, to humein email karein: <a href="mailto:sachinedits.work@gmail.com">sachinedits.work@gmail.com</a>.
             </p>
             <p>
-              If this policy changes in a future app version, the updated effective date will be posted on this page.
+              Privacy Policy mein future updates aane par updated effective date isi page par publish ki jayegi.
             </p>
           </section>
         </article>
@@ -287,7 +274,7 @@
 
     <footer class="site-footer">
       <div class="container">
-        <a href="./index.html">Return to YOUR_APP_NAME download page</a>
+        <a href="./index.html">Return to BSEB CLASS 10 download page</a>
       </div>
     </footer>
   </body>
