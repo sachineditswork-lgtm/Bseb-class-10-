@@ -7,6 +7,7 @@ import {
   isSafeDownloadUrl,
   mergeManifestWithFallback,
   normalizeChangelog,
+  parseGitHubRelease,
   type ReleaseManifest,
 } from './manifest';
 
@@ -121,4 +122,53 @@ test('website/robots.txt and website/sitemap.xml exist with expected references'
   const sitemap = fs.readFileSync('website/sitemap.xml', 'utf8');
   assert.match(sitemap, /index\.html/);
   assert.match(sitemap, /privacy\.html/);
+});
+
+test('website/version.json points to latest bseb10-latest.apk and GitHub Releases API', () => {
+  const parsed = JSON.parse(fs.readFileSync('website/version.json', 'utf8')) as Record<
+    string,
+    unknown
+  >;
+  assert.equal(
+    parsed.apkUrl,
+    'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest/download/bseb10-latest.apk',
+  );
+  assert.equal(
+    parsed.apiUrl,
+    'https://api.github.com/repos/sachineditswork-lgtm/Bseb-class-10-/releases/latest',
+  );
+});
+
+test('parseGitHubRelease prefers bseb10-latest.apk and strips sha256 prefix', () => {
+  const hash = 'abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789';
+  const result = parseGitHubRelease(
+    {
+      tag_name: 'v1.4.0',
+      published_at: '2026-12-27T10:00:00Z',
+      body: '## Release Notes\n- Added **live quiz** updates\n- Performance improvements',
+      assets: [
+        {
+          name: 'bseb10-debug-build-9.apk',
+          browser_download_url:
+            'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/download/v1.4.0/bseb10-debug-build-9.apk',
+          size: 35651584,
+        },
+        {
+          name: 'bseb10-latest.apk',
+          browser_download_url:
+            'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/download/v1.4.0/bseb10-latest.apk',
+          size: 35651584,
+          digest: `sha256:${hash}`,
+        },
+      ],
+    },
+    FALLBACK,
+  );
+  assert.ok(result);
+  assert.equal(result.version, '1.4.0');
+  assert.equal(result.updatedAt, '2026-12-27');
+  assert.equal(result.fileSize, '34.0 MB');
+  assert.equal(result.apkFilename, 'bseb10-latest.apk');
+  assert.equal(result.sha256, hash);
+  assert.equal(result.releaseNotes, 'Added live quiz updates');
 });

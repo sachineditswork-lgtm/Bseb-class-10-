@@ -3,20 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 import rawManifest from '../website/version.json';
 import {
   formatMinAndroid,
   formatShaPreview,
   mergeManifestWithFallback,
+  parseGitHubRelease,
   type ReleaseManifest,
 } from './utils/manifest';
 import { PrivacyView } from './components/PrivacyView';
 
 const RELEASES_URL = 'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest';
 const DIRECT_APK_URL =
-  'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/download/v1.0.0/bseb10-debug-build-7.apk';
+  'https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest/download/bseb10-latest.apk';
+const GITHUB_LATEST_RELEASE_API =
+  'https://api.github.com/repos/sachineditswork-lgtm/Bseb-class-10-/releases/latest';
 
 const DEFAULT_MANIFEST: ReleaseManifest = {
   appName: 'BSEB CLASS 10',
@@ -26,6 +29,8 @@ const DEFAULT_MANIFEST: ReleaseManifest = {
   fileSize: '34.1 MB',
   updatedAt: '2026-12-24',
   apkUrl: DIRECT_APK_URL,
+  apiUrl: GITHUB_LATEST_RELEASE_API,
+  apkFilename: 'bseb10-latest.apk',
   sha256: '90100fdb62b7810e260a7a79c831ced77482f607de59cf5a6dd180f52574c615',
   releaseNotes:
     'BSEB CLASS 10 v1.0.0 — All-subject objective quiz with voice narration, live friends chat & competition rooms, watermarked PDF export with answers, daily study reminders, help video guides, and in-app update alerts.',
@@ -90,14 +95,47 @@ const INSTALL_STEPS = [
 ];
 
 export default function App() {
-  const manifest = mergeManifestWithFallback(rawManifest, DEFAULT_MANIFEST);
+  const fallbackManifest = mergeManifestWithFallback(rawManifest, DEFAULT_MANIFEST);
+  const [manifest, setManifest] = useState<ReleaseManifest>(fallbackManifest);
   const [view, setView] = useState<'download' | 'privacy'>('download');
   const [copied, setCopied] = useState(false);
   const [copyMessage, setCopyMessage] = useState('');
   const [logoFailed, setLogoFailed] = useState(false);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 8000);
+    const apiEndpoint = fallbackManifest.apiUrl || GITHUB_LATEST_RELEASE_API;
+
+    fetch(apiEndpoint, {
+      cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: controller.signal,
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        return res.json();
+      })
+      .then((release) => {
+        const parsed = parseGitHubRelease(release, fallbackManifest);
+        if (parsed) setManifest(parsed);
+      })
+      .catch(() => {
+        // Keeps version.json fallback silently on network errors or API rate limits
+      })
+      .finally(() => {
+        window.clearTimeout(timer);
+      });
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
+
   const minAndroidText = formatMinAndroid(manifest.minAndroid);
   const shaPreview = formatShaPreview(manifest.sha256);
+  const apkFilename = manifest.apkFilename || 'bseb10-latest.apk';
 
   async function handleCopyChecksum() {
     const text = manifest.sha256.trim();
@@ -462,11 +500,11 @@ export default function App() {
               <p className="mt-3.5 text-sm text-slate-500">
                 On Linux or macOS run{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
-                  sha256sum bseb10-debug-build-7.apk
+                  sha256sum {apkFilename}
                 </code>
                 . On Windows PowerShell run{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
-                  Get-FileHash bseb10-debug-build-7.apk -Algorithm SHA256
+                  Get-FileHash {apkFilename} -Algorithm SHA256
                 </code>
                 .
               </p>
@@ -484,11 +522,11 @@ export default function App() {
                 Changelog &amp; release notes
               </h2>
               <p className="text-[0.975rem] text-slate-600">
-                Updates are loaded from{' '}
+                Updates are loaded automatically from GitHub Releases (with{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
                   version.json
                 </code>{' '}
-                so you only need to update one file for new releases.
+                as fallback).
               </p>
             </div>
 

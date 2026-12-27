@@ -55,7 +55,7 @@
         "softwareVersion": "1.0.0",
         "fileSize": "34.1 MB",
         "dateModified": "2026-12-24",
-                "downloadUrl": "https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest/download/bseb10-latest.apk",
+        "downloadUrl": "https://github.com/sachineditswork-lgtm/Bseb-class-10-/releases/latest/download/bseb10-latest.apk",
         "author": {
           "@type": "Person",
           "name": "Sachin Kumar",
@@ -988,7 +988,7 @@
               </button>
             </div>
             <p class="checksum-help">
-              On Linux or macOS run <code>sha256sum bseb10-debug-build-7.apk</code> (or <code>shasum -a 256 bseb10-debug-build-7.apk</code>). On Windows PowerShell run <code>Get-FileHash bseb10-debug-build-7.apk -Algorithm SHA256</code>.
+              On Linux or macOS run <code>sha256sum bseb10-latest.apk</code> (or <code>shasum -a 256 bseb10-latest.apk</code>). On Windows PowerShell run <code>Get-FileHash bseb10-latest.apk -Algorithm SHA256</code>.
             </p>
             <span id="copy-status" role="status" aria-live="polite" style="position:absolute;left:-9999px;"></span>
           </div>
@@ -1190,16 +1190,20 @@
 
         function findFirstApkAsset(assets) {
           if (!Array.isArray(assets)) return null;
+          var firstApk = null;
           for (var i = 0; i < assets.length; i++) {
             var asset = assets[i];
             if (!asset || typeof asset !== "object") continue;
             var name = typeof asset.name === "string" ? asset.name.trim() : "";
             var url = typeof asset.browser_download_url === "string" ? asset.browser_download_url.trim() : "";
             if (/\.apk$/i.test(name) && isSafeDownloadUrl(url)) {
-              return asset;
+              if (/^bseb10-latest\.apk$/i.test(name)) {
+                return asset;
+              }
+              if (!firstApk) firstApk = asset;
             }
           }
-          return null;
+          return firstApk;
         }
 
         function buildManifestFromGitHub(release) {
